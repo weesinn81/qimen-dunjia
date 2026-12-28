@@ -20,5 +20,6 @@ window.QM_CONFIG = {
     wechat: '',        // 老师微信号
     email: ''          // 邮箱
   },
+  siteUrl: 'https://zhiming-qimen.semua-a.workers.dev/', // 公开网址：咨询单里的盘面链接会指向这里
   payNote: '老师确认时间后再付款，付款方式由老师告知。'
 };

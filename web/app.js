@@ -70,6 +70,12 @@ const CFG = Object.assign({ teacher: {}, services: [], contact: {}, pricesAreSam
 const tName = () => (CFG.teacher.name || '').trim() || '奇门老师';
 const tAvatar = () => CFG.teacher.avatar ? `<img src="${esc(CFG.teacher.avatar)}" alt="">` : esc(tName().slice(0, 1) === '奇' ? '师' : tName().slice(0, 1));
 const SH = { svc: '', attach: null };
+let SHARED = false;
+// 盘面链接：把起局时间、所问之事和排盘设置写进网址，对方点开即看到同一张盘
+const siteBase = () => /^https?:$/.test(location.protocol) && !/claude|anthropic/.test(location.hostname) ? location.origin + location.pathname : (CFG.siteUrl || 'https://zhiming-qimen.semua-a.workers.dev/');
+function setParams(p) { if (S.birth) p.set('b', S.birth); if (S.birthTime) p.set('bt', S.birthTime); if (S.gender) p.set('g', S.gender); if (S.zi !== 'late') p.set('zi', S.zi); if (S.city !== 'off') { p.set('city', S.city); if (S.city === 'custom') p.set('lon', S.lon) } return p }
+function readingLink(t, m) { const p = new URLSearchParams({ v: 'r', dt: localValue(t), c: m.cat, s: m.scen, f: m.focus || 'result', st: m.stage || 'think' }); if (m.q) p.set('q', m.q); return siteBase() + '?' + setParams(p) }
+function mingLink() { const p = new URLSearchParams({ v: 'm', mode: M.mode }); if (M.mode === 'now') p.set('dt', localValue(M.t)); return siteBase() + '?' + setParams(p) }
 const S = Object.assign({ zi: 'late', city: 'off', lon: 120, birth: '', birthTime: '', gender: '', level: '' }, store.get('settings', {}));
 const W = { step: 0, cat: null, scen: null, focus: 'result', stage: 'think' };
 
@@ -93,7 +99,7 @@ const vcls = lv => lv.includes('吉') ? 'g' : lv.includes('凶') ? 'b' : 'm';
 const cls = v => v === '吉' || v === '大吉' ? 'ji' : v === '凶' || v === '大凶' ? 'xiong' : 'ping';
 function toast(t) { const el = $('toast'); el.textContent = t; el.classList.add('on'); clearTimeout(toast.h); toast.h = setTimeout(() => el.classList.remove('on'), 1800) }
 async function copy(text) { try { await navigator.clipboard.writeText(text); toast('已复制') } catch (e) { toast('无法访问剪贴板') } }
-function saveS() { store.set('settings', S) }
+function saveS() { if (!SHARED) store.set('settings', S) }
 
 // ---------- 罗盘插画 ----------
 function compassSVG(id) {
@@ -175,7 +181,7 @@ function showResult(t) {
   R = chartAt(t); $('dt').value = localValue(t); renderPan();
   const it = J.interpret(R, sc[2], jopt());
   const vi = it.level.includes('吉') ? 0 : it.level === '平' ? 1 : 2;
-  const ans = sc[3][vi], q = question(), level = S.level || 'new';
+  const ans = sc[3][vi], q = question(), level = SHARED ? 'pro' : (S.level || 'new');
   lastRes = { t, it, sc, ans, q, when: whenText(R, it) };
   const P = R.palaces, mg = ming();
   const tips = [STAGE_TIP[W.stage][vi], ...it.tips].filter((x, i, a) => x && a.indexOf(x) === i).slice(0, 3);
@@ -195,7 +201,7 @@ function showResult(t) {
   const why = fac.filter(f => Math.abs(f.v) >= .3 && f.plain && !seen.has(f.plain) && seen.add(f.plain)).sort((a, b) => Math.abs(b.v) - Math.abs(a.v)).slice(0, 5);
   const warn = sc[2] === 'health' ? '<p class="warn">身体的事请以医生的诊断为准。本解读只作参考，不能代替就医。</p>' : sc[2] === 'lawsuit' ? '<p class="warn">法律问题请咨询专业律师。本解读只作参考。</p>' : sc[2] === 'wealth' ? '<p class="note">投资有风险，本解读不构成投资建议。</p>' : '';
   const yong = new Set(it.ys.map(y => y.p));
-  $('res').innerHTML = `
+  $('res').innerHTML = `${SHARED ? '<p class="shared">这是分享来的盘面：按对方的起局时间、出生资料和排盘设置排出，与对方看到的完全一致。</p>' : ''}
     <div class="card verdict"><p class="vq">「${esc(q)}」</p><div class="seal ${vcls(it.level)}">${it.level}</div><p class="ans">${ans}</p>
       <p class="vmeta">${t.getMonth() + 1}月${t.getDate()}日 ${pad(t.getHours())}:${pad(t.getMinutes())} 起局 · ${R.term} · ${R.yang ? '阳' : '阴'}遁${NUM[R.ju]}局${mg ? ' · 年命' + mg.gan : ''}</p></div>
     ${warn}
@@ -211,7 +217,7 @@ function showResult(t) {
       <p class="note" style="margin-top:12px">应期：${it.timing.join(' ')}</p>
       <p class="note">综合分 ${it.score}，按传统规则自动计算，权重可能与各流派不同。</p>
     </div></details>
-    <div class="acts2"><button type="button" class="pri" id="rSave">保存记录</button><button type="button" id="rShare">生成分享图</button><button type="button" id="rZe">挑个好时间</button><button type="button" id="rAgain">再问一件事</button></div>
+    <div class="acts2"><button type="button" class="pri" id="rSave">保存记录</button><button type="button" id="rShare">生成分享图</button><button type="button" id="rZe">挑个好时间</button><button type="button" id="rAgain">再问一件事</button><button type="button" id="rLink" style="grid-column:1/-1">复制盘面链接</button></div>
     <p class="note" style="text-align:center">解读由程序依传统规则生成，仅供文化学习与娱乐参考。</p>`;
   showStep(6);
 }
@@ -442,7 +448,7 @@ function renderMing() {
   const bd = birthDate();
   if (M.mode === 'birth' && (!bd || M.edit)) { $('mSetup').hidden = false; $('mBody').hidden = true; $('mBirth').value = S.birth || ''; $('mBirthTime').value = S.birthTime || ''; $('mGender').value = S.gender || ''; return }
   $('mSetup').hidden = true; $('mBody').hidden = false;
-  const t = M.mode === 'birth' ? bd : beijingNow(), r = chartAt(t), list = J.lifePalaces(r, jopt());
+  const t = M.mode === 'birth' ? bd : (M.at || beijingNow()), r = chartAt(t), list = J.lifePalaces(r, jopt());
   M.r = r; M.t = t; M.list = list;
   if (!list.find(x => x.id === M.sel)) M.sel = list[0].id;
   const cur = list.find(x => x.id === M.sel), mg = ming();
@@ -457,21 +463,22 @@ function renderMing() {
 }
 function mingAttach() {
   const r = M.r, t = M.t, self = M.list.find(x => x.id === 'self');
-  return { q: M.mode === 'birth' ? '请老师看我的本命盘' : '请老师看此刻盘', level: self ? self.rep.level : '', ans: M.list.map(x => `${x.name}${x.rep.level}`).join('，'), cat: M.mode === 'birth' ? '本命盘' : '此刻盘', dt: fmtT(t), ju: `${r.term}${r.yuan} ${r.yang ? '阳' : '阴'}遁${NUM[r.ju]}局`,
+  return { link: mingLink(), q: M.mode === 'birth' ? '请老师看我的本命盘' : '请老师看此刻盘', level: self ? self.rep.level : '', ans: M.list.map(x => `${x.name}${x.rep.level}`).join('，'), cat: M.mode === 'birth' ? '本命盘' : '此刻盘', dt: fmtT(t), ju: `${r.term}${r.yuan} ${r.yang ? '阳' : '阴'}遁${NUM[r.ju]}局`,
     pan: panText(r, fmtT(t)) + '\n\n【宫位体检】\n' + M.list.map(x => `${x.name}（${x.rep.gua}宫，看${x.by}）：${x.rep.level}，${x.rep.layers.map(l => l.k + l.level).join(' ')}；${x.rep.sum}`).join('\n') };
 }
 
 // ---------- 请老师 ----------
-function attachFrom(x, r) {
+function attachFrom(x, r, m) {
   const t = x.t;
-  return { q: x.q, level: x.it.level, ans: x.ans, cat: (CATS.find(c => c.id === W.cat) || {}).name || '', dt: `${t.getFullYear()}-${pad(t.getMonth() + 1)}-${pad(t.getDate())} ${pad(t.getHours())}:${pad(t.getMinutes())}`, ju: `${r.term}${r.yuan} ${r.yang ? '阳' : '阴'}遁${NUM[r.ju]}局`, pan: panText(r, `${t.getFullYear()}-${pad(t.getMonth() + 1)}-${pad(t.getDate())} ${pad(t.getHours())}:${pad(t.getMinutes())}`) };
+  m = m || { cat: W.cat, scen: W.scen, focus: W.focus, stage: W.stage, q: $('qtext').value.trim() };
+  return { link: readingLink(t, m), q: x.q, level: x.it.level, ans: x.ans, cat: (CATS.find(c => c.id === W.cat) || {}).name || '', dt: `${t.getFullYear()}-${pad(t.getMonth() + 1)}-${pad(t.getDate())} ${pad(t.getHours())}:${pad(t.getMinutes())}`, ju: `${r.term}${r.yuan} ${r.yang ? '阳' : '阴'}遁${NUM[r.ju]}局`, pan: panText(r, `${t.getFullYear()}-${pad(t.getMonth() + 1)}-${pad(t.getDate())} ${pad(t.getHours())}:${pad(t.getMinutes())}`) };
 }
 function attachFromHist(h) {
   const a = parse(h.dt); if (!a) return null;
   const t = new Date(a[0], a[1] - 1, a[2], a[3], a[4]), r = chartAt(t), c = CATS.find(c => c.id === h.cat), sc = c && c.scens.find(x => x[0] === h.scen);
   if (!sc) return null;
   const it = J.interpret(r, sc[2], jopt());
-  return attachFrom({ t, q: h.q, ans: h.ans, it }, r);
+  return attachFrom({ t, q: h.q, ans: h.ans, it }, r, { cat: h.cat, scen: h.scen, focus: h.focus, stage: h.stage, q: h.q });
 }
 function renderShi() {
   $('tAvatar').innerHTML = tAvatar();
@@ -497,7 +504,7 @@ function ticketText() {
   const v = CFG.services.find(x => x.id === SH.svc) || {}, a = SH.attach;
   return [`【奇门咨询单】`, `服务：${v.name}（${v.price}）`, `称呼：${$('cName').value.trim()}`, `联系方式：${$('cWay').value} ${$('cId').value.trim()}`, `方便时间：${$('cTime').value}`, '',
     a ? `问题：「${a.q}」` : `问题：${$('cQ').value.trim()}`,
-    ...(a ? [`程序初步解读：${a.level} · ${a.ans}`, `起局：${a.dt} · ${a.ju}`, '', a.pan] : []),
+    ...(a ? [`程序初步解读：${a.level} · ${a.ans}`, `起局：${a.dt} · ${a.ju}`, ...(a.link ? ['', `点开查看完整盘面：`, a.link] : []), '', a.pan] : []),
     ...($('cMore').value.trim() ? ['', `补充：${$('cMore').value.trim()}`] : [])].join('\n');
 }
 function submitShi() {
@@ -593,6 +600,7 @@ $('res').addEventListener('click', e => {
     store.set('hist2', h.slice(0, 300)); toast('已保存到“我的”'); e.target.disabled = true; e.target.textContent = '已保存';
   }
   if (id === 'rShare') shareImage('res');
+  if (id === 'rLink' && lastRes) copy(`「${lastRes.q}」盘面：${readingLink(lastRes.t, { cat: W.cat, scen: W.scen, focus: W.focus, stage: W.stage, q: $('qtext').value.trim() })}`);
   if (id === 'rTeach' && lastRes) { SH.attach = attachFrom(lastRes, R); location.hash = 'shi' }
   if (id === 'rZe' && lastRes) { $('zeTopic').value = lastRes.it.topic.id === 'thing' ? 'general' : lastRes.it.topic.id; $('cal').innerHTML = ''; location.hash = 'ze' }
   if (id === 'rAgain') { W.scen = null; W.cat = null; $('qtext').value = ''; showStep(2) }
@@ -605,7 +613,7 @@ $('next').addEventListener('click', () => shift(2));
 const pick = e => { const el = e.target.closest('[data-p]'); if (!el) return; sel = +el.dataset.p; renderPan(); $('board').scrollIntoView({ behavior: 'smooth', block: 'center' }) };
 act('board', pick); act('pats', pick); act('pCS', pick);
 $('pJie').addEventListener('click', e => { const el = e.target.closest('[data-id]'); if (!el) return; sel = +el.dataset.id.slice(1); renderPan(); $('board').scrollIntoView({ behavior: 'smooth', block: 'center' }) });
-$('copyPan').addEventListener('click', () => copy(panText()));
+$('copyPan').addEventListener('click', () => { const a = parse($('dt').value); copy(panText() + (a ? `\n\n点开查看：${siteBase()}?${setParams(new URLSearchParams({ v: 'p', dt: $('dt').value }))}` : '')) });
 $('sharePan').addEventListener('click', () => shareImage('pan'));
 $('shareGo').addEventListener('click', shareGo);
 $('shareClose').addEventListener('click', () => { const d = $('shareDlg'); if (d.close) d.close(); else d.removeAttribute('open') });
@@ -653,7 +661,7 @@ $('consults').addEventListener('click', e => {
   if (b.dataset.a === 'copy') copy(x.text);
   if (b.dataset.a === 'del') { if (b.dataset.sure) { store.set('consults', list.filter(i => i.id !== id)); renderConsults() } else { b.dataset.sure = '1'; b.textContent = '再点一次确认删除' } }
 });
-act('mMode', e => { const b = e.target.closest('[data-m]'); if (!b) return; M.mode = b.dataset.m; M.edit = false; renderMing() });
+act('mMode', e => { const b = e.target.closest('[data-m]'); if (!b) return; M.mode = b.dataset.m; M.edit = false; M.at = null; renderMing() });
 $('mSave').addEventListener('click', () => { if (!$('mBirth').value) { toast('请先填写出生日期'); return } S.birth = $('mBirth').value; S.birthTime = $('mBirthTime').value; S.gender = $('mGender').value; saveS(); M.edit = false; renderMing() });
 const mPick = e => { const el = e.target.closest('[data-id]'); if (!el) return; M.sel = el.dataset.id; renderMing(); if (el.closest('#mChips')) $('pc-' + M.sel).scrollIntoView({ behavior: 'smooth', block: 'start' }) };
 act('mChips', mPick); $('mCards').addEventListener('click', mPick);
@@ -668,7 +676,18 @@ setInterval(() => { if ($('v-jin').classList.contains('on')) tickToday() }, 3000
 $('heroArt').innerHTML = compassSVG('hc');
 $('ritualArt').innerHTML = compassSVG('rc');
 renderLevels(); renderCats(); zeOptions();
+const SP = new URLSearchParams(location.search), SV = SP.get('v');
+if (SV) {
+  SHARED = true;
+  S.birth = SP.get('b') || ''; S.birthTime = SP.get('bt') || ''; S.gender = SP.get('g') || ''; S.zi = SP.get('zi') || 'late'; S.city = SP.get('city') || 'off'; S.lon = +SP.get('lon') || 120;
+}
 $('dt').value = localValue(beijingNow()); runPan();
 route();
+if (SV) {
+  const a = parse(SP.get('dt')), t = a ? new Date(a[0], a[1] - 1, a[2], a[3], a[4]) : null;
+  if (SV === 'r' && t) { W.cat = SP.get('c'); W.scen = SP.get('s'); W.focus = SP.get('f') || 'result'; W.stage = SP.get('st') || 'think'; $('qtext').value = SP.get('q') || ''; if (scenOf()) { location.hash = 'ce'; showResult(t) } }
+  else if (SV === 'm') { M.mode = SP.get('mode') === 'now' ? 'now' : 'birth'; M.at = t; location.hash = 'ming' }
+  else if (SV === 'p' && t) { $('dt').value = localValue(t); runPan(); location.hash = 'pan' }
+}
 if ('serviceWorker' in navigator && location.protocol === 'https:' && !/claude|anthropic/.test(location.hostname)) navigator.serviceWorker.register('sw.js').catch(() => { });
 }
