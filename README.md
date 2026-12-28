@@ -4,7 +4,7 @@
 
 ## 怎么看这个 App
 
-- 在线体验：https://claude.ai/artifact/8jsQ3QodqXgNLpndACUPu6
+- 在线体验（任何人可直接打开）：https://zhiming-qimen.semua-a.workers.dev
 - 本地打开：下载本仓库后，用浏览器打开 `web/index.html` 即可（建议用手机尺寸查看）。
 - 有修改意见，欢迎在 GitHub 的 Issues 里提出，写明是哪一页、哪个按钮、希望怎么改。
 
