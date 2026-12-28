@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0c1d19">
+<meta name="description" content="心中有事，起一局。回答几个简单问题，奇门遁甲帮你看清事情的走向、时机与方向。">
+<meta property="og:title" content="奇门 · 心中有事，起一局">
+<meta property="og:description" content="回答几个简单问题，奇门遁甲帮你看清事情的走向、时机与方向。">
+<meta property="og:image" content="icons/icon-512.png">
+<title>奇门遁甲</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;700;900&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-career" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7M3 12.5h18M11 12.5v2h2v-2"/></symbol>
+    <symbol id="i-wealth" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="6" opacity=".45"/><rect x="9.6" y="9.6" width="4.8" height="4.8"/></symbol>
+    <symbol id="i-love" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.2a4.3 4.3 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20z"/></symbol>
+    <symbol id="i-deal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5h9l3 3V20.5H6z"/><path d="M9 9h6M9 12.5h6M9 16h3.5"/><path d="M14.5 17.5l1.5 1.5 3-3.5"/></symbol>
+    <symbol id="i-exam" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 6c3-1.2 5.8-1.2 8.5.8 2.7-2 5.5-2 8.5-.8v13c-3-1.2-5.8-1.2-8.5.8-2.7-2-5.5-2-8.5-.8z"/><path d="M12 6.8v13"/></symbol>
+    <symbol id="i-health" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v2.5"/><circle cx="12" cy="8.5" r="3"/><path d="M12 11.5c-4.2 0-6.5 2.6-6.5 5.2A3.8 3.8 0 0 0 9.3 20.5h5.4a3.8 3.8 0 0 0 3.8-3.8c0-2.6-2.3-5.2-6.5-5.2z"/></symbol>
+    <symbol id="i-travel" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 19.5l6-10 4 6 2.5-3.5 6.5 7.5z"/><circle cx="17" cy="6.5" r="2"/></symbol>
+    <symbol id="i-lawsuit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16M7 20h10M5 7h14"/><path d="M5 7l-2.5 6a2.5 2.5 0 0 0 5 0zM19 7l-2.5 6a2.5 2.5 0 0 0 5 0z"/></symbol>
+    <symbol id="i-lost" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5.5 5.5"/></symbol>
+    <symbol id="i-other" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.3 5.4 5.7.5-4.3 3.8 1.3 5.6L12 15.4l-5 2.9 1.3-5.6L4 8.9l5.7-.5z"/></symbol>
+    <symbol id="i-ce" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><path d="M14.5 9.5l-1.5 3.5-3.5 1.5 1.5-3.5z" fill="currentColor"/></symbol>
+    <symbol id="i-jin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></symbol>
+    <symbol id="i-ze" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/><circle cx="15.5" cy="15" r="1.6" fill="currentColor"/></symbol>
+    <symbol id="i-pan" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3.5" y="3.5" width="17" height="17" rx="2"/><path d="M9.2 3.5v17M14.8 3.5v17M3.5 9.2h17M3.5 14.8h17"/></symbol>
+    <symbol id="i-wo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c1-4.3 4.2-6.5 7.5-6.5s6.5 2.2 7.5 6.5"/></symbol>
+    <symbol id="i-shi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18.5V7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H8z"/><path d="M8.5 9.5h7M8.5 12.5h4.5"/></symbol>
+    <symbol id="i-ming" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3l8.5 4.9v9.2L12 22l-8.5-4.9V7.9z"/><circle cx="12" cy="12.5" r="3"/></symbol>
+    <symbol id="i-res" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 9.5"/></symbol>
+    <symbol id="i-time" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></symbol>
+    <symbol id="i-act" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h12M13 7l5 5-5 5"/></symbol>
+    <symbol id="i-dir" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 5.5l2.5 6.5L12 18.5 9.5 12z"/></symbol>
+  </defs>
+</svg>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#ce" aria-label="奇门首页"><svg viewBox="0 0 32 32" fill="none" stroke="#d4b47a" stroke-width="1.4"><rect x="4" y="4" width="24" height="24" rx="3"/><path d="M12 4v24M20 4v24M4 12h24M4 20h24"/><circle cx="16" cy="16" r="2.2" fill="#d4b47a"/></svg>奇门</a>
+    <nav class="dnav" aria-label="主导航">
+      <a href="#ce" data-v="ce">测事</a><a href="#jin" data-v="jin">今日</a><a href="#ming" data-v="ming">命盘</a><a href="#ze" data-v="ze">择日</a><a href="#pan" data-v="pan">排盘</a><a href="#shi" data-v="shi">请老师</a><a href="#wo" data-v="wo">我的</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<!-- 测事向导 -->
+<section class="view" id="v-ce">
+  <div class="wrap narrow wz">
+    <div class="wzbar" id="wzbar" hidden>
+      <button type="button" class="ghost" id="back" aria-label="上一步">‹ 返回</button>
+      <div class="prog" aria-hidden="true"><i id="progBar" style="width:0"></i></div>
+      <span class="note" id="progTxt"></span>
+    </div>
+
+    <div class="step on" data-s="0">
+      <div class="hero">
+        <div id="heroArt"></div>
+        <h1>心中有事，起一局</h1>
+        <p class="lead">回答几个简单问题，奇门遁甲帮你看清这件事的走向、时机和该怎么做。大约一分钟。</p>
+        <div class="acts"><button type="button" class="pri" id="start">开始测事</button></div>
+        <div class="links"><a class="btn ghost" href="#jin">今日运势</a><a class="btn ghost" href="#shi">请老师一对一解读</a><a class="btn ghost" href="#pan">直接排盘</a></div>
+      </div>
+    </div>
+
+    <div class="step" data-s="1">
+      <p class="eyebrow">先了解你</p>
+      <h2>你对奇门遁甲熟悉吗？</h2>
+      <p class="lead">我们会按你的熟悉程度来讲解结果。之后可以在“我的”里修改。</p>
+      <div class="opts" id="levels"></div>
+    </div>
+
+    <div class="step" data-s="2">
+      <p class="eyebrow">第一步</p>
+      <h2>你想问哪方面的事？</h2>
+      <p class="lead">选最贴近的一项就好。</p>
+      <div class="cats" id="cats"></div>
+    </div>
+
+    <div class="step" data-s="3">
+      <p class="eyebrow" id="catEyebrow">第二步</p>
+      <h2>具体是什么情况？</h2>
+      <p class="lead">选一个最接近的，或者用一句话写下你的问题。</p>
+      <div class="opts" id="scens"></div>
+      <div class="qblock" style="margin-top:22px">
+        <label class="field">用一句话写下你的问题（可选）<textarea id="qtext" maxlength="80" placeholder="例：下周三的面试能不能通过？"></textarea></label>
+        <p class="note" style="margin-top:6px">问题越具体，解读越贴切。一次只问一件事。</p>
+      </div>
+      <div class="stick"><button type="button" class="pri wide" id="toS4" disabled>下一步</button></div>
+    </div>
+
+    <div class="step" data-s="4">
+      <p class="eyebrow">第三步</p>
+      <h2>帮你把事情理一理</h2>
+      <p class="lead">这两个问题会决定结果先讲什么、建议怎么给。</p>
+      <div class="qblock"><h3>你最想知道什么？</h3><div class="chips" id="focus"></div></div>
+      <div class="qblock"><h3>这件事现在到哪一步了？</h3><div class="chips" id="stage"></div></div>
+      <div class="qblock" id="genderBlock" hidden><h3>你是？</h3><div class="chips" id="gender"></div><p class="note" style="margin-top:6px">感情类问题，男女取象不同。</p></div>
+      <div class="qblock" id="birthBlock"><h3>你的出生日期 <span class="note">（可选）</span></h3><div class="fgrid"><input type="date" id="wBirth" min="1900-01-01" max="2100-12-31" aria-label="出生日期"><input type="time" id="wBirthTime" aria-label="出生时间（可选）"></div><p class="note" style="margin-top:6px">填写后以你的“年命”代表你本人，解读更贴合。只保存在本机。</p></div>
+      <div class="stick"><button type="button" class="pri wide" id="toS5">下一步</button></div>
+    </div>
+
+    <div class="step ritual" data-s="5">
+      <p class="eyebrow">最后一步</p>
+      <div id="ritualArt"></div>
+      <p class="q" id="ritualQ"></p>
+      <p class="mute small" style="margin-bottom:24px">静下心来，在心里默念一遍你的问题。准备好了，就点下面的按钮。<br>奇门以你起念的这一刻起局。</p>
+      <div class="acts"><button type="button" class="pri" id="cast">起局</button></div>
+      <details style="margin-top:18px"><summary class="note" style="cursor:pointer">用指定时间起局</summary><div style="margin-top:10px;display:flex;gap:10px;flex-wrap:wrap;justify-content:center"><input type="datetime-local" id="castAt" style="max-width:260px" aria-label="指定起局时间（北京时间）"><button type="button" id="castAtGo">以此时间起局</button></div></details>
+    </div>
+
+    <div class="step" data-s="6">
+      <div class="res" id="res"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 今日 -->
+<section class="view" id="v-jin">
+  <div class="wrap">
+    <section class="blk now">
+      <div>
+        <p class="note" id="nowDate"></p>
+        <p class="shi" id="nowShi"></p>
+        <p class="mute small" id="nowRange"></p>
+        <div class="count" id="nowLeft"></div>
+        <dl class="kv" id="nowInfo"></dl>
+        <div class="acts" style="margin-top:18px"><a class="btn pri" href="#ce" id="nowAsk">问一件事</a><button type="button" id="nowOpen">看此刻盘面</button></div>
+      </div>
+      <div>
+        <div class="cmp" id="cmp" aria-label="此刻八方吉凶"></div>
+        <p class="note" style="text-align:center;margin-top:10px"><span class="good">青</span>为宜往，<span class="bad">赤</span>为忌往</p>
+      </div>
+    </section>
+    <section class="blk" style="padding-top:0">
+      <h2>今日十二时辰</h2>
+      <p class="mute small" id="dayLead" style="margin:6px 0 16px"></p>
+      <div class="strip" id="strip"></div>
+    </section>
+    <section class="blk" style="padding-top:0">
+      <h2>今天做这些事，什么时候最好</h2>
+      <p class="mute small" style="margin:6px 0 16px">在今天白天的时辰（5 点到 21 点）里挑得分最高的一个。点卡片可直接解读。</p>
+      <div class="today" id="todayBest"></div>
+      <div class="card" id="mingCard" style="margin-top:14px"></div>
+    </section>
+  </div>
+</section>
+
+<!-- 命盘 -->
+<section class="view" id="v-ming">
+  <div class="wrap">
+    <section class="blk">
+      <div class="mhead">
+        <div><h2>宫位命盘</h2><p class="mute small" style="margin-top:6px">每一宫从天盘（天时）、地盘（地利）、人盘（人和）、神盘（神助）四层来看好坏。想看工作，就看事业宫。</p></div>
+        <div class="chips" id="mMode"><button type="button" class="chip" data-m="birth">本命盘</button><button type="button" class="chip" data-m="now">此刻盘</button></div>
+      </div>
+      <div id="mSetup" class="card" hidden>
+        <h3>先填写你的出生时间</h3>
+        <p class="mute small" style="margin:6px 0 14px">本命盘以你出生的那一刻起局。时间只保存在本机。</p>
+        <div class="fgrid"><label class="field">出生日期<input type="date" id="mBirth" min="1900-01-01" max="2100-12-31"></label><label class="field">出生时间（不知道可留空）<input type="time" id="mBirthTime"></label></div>
+        <div class="fgrid" style="margin-top:12px"><label class="field">性别（看感情宫用）<select id="mGender"><option value="">不指定</option><option value="m">男</option><option value="f">女</option></select></label></div>
+        <button type="button" class="pri" id="mSave" style="margin-top:16px">排我的命盘</button>
+      </div>
+      <div id="mBody" hidden>
+        <p class="note" id="mInfo" style="margin:14px 0 18px"></p>
+        <div class="pgrid">
+          <div><div class="board" id="mBoard" role="grid" aria-label="命盘九宫"></div><p class="note" style="margin-top:8px">亮框为当前选中的宫位，点宫位卡片可切换。</p></div>
+          <div class="side">
+            <div class="card"><h3 style="margin-bottom:12px">八大宫位一览</h3><div class="pchips" id="mChips"></div></div>
+            <div class="card teach" id="mTeach"></div>
+          </div>
+        </div>
+        <div class="pcs" id="mCards"></div>
+      </div>
+    </section>
+  </div>
+</section>
+
+<!-- 择日 -->
+<section class="view" id="v-ze">
+  <div class="wrap">
+    <section class="blk">
+      <h2>挑个好日子、好时辰</h2>
+      <p class="mute small" style="margin:6px 0 18px">先选事项，日历里每天显示白天最好的时辰。点日期看当天十二时辰，点时辰即可解读。</p>
+      <div class="zehead">
+        <label class="field">事项<select id="zeTopic"></select></label>
+        <div class="seg"><button type="button" id="mPrev" aria-label="上个月">‹</button><span id="mLabel"></span><button type="button" id="mNext" aria-label="下个月">›</button></div>
+      </div>
+      <div class="cal" id="cal"></div>
+      <div class="legend"><span><span class="good">■</span> 越青越吉</span><span><span class="bad">■</span> 越赤越凶</span><span>格内为当天最佳时辰</span></div>
+      <h3 class="dayh" id="dayTitle"></h3>
+      <div class="tl" id="zeList"></div>
+    </section>
+  </div>
+</section>
+
+<!-- 排盘（专业） -->
+<section class="view" id="v-pan">
+  <div class="wrap">
+    <section class="blk">
+      <h2 style="margin-bottom:14px">专业排盘</h2>
+      <form class="tool" id="f">
+        <input type="datetime-local" id="dt" aria-label="起局时间（北京时间 UTC+8）" required>
+        <button type="button" id="prev" aria-label="前一时辰">‹ 前一时辰</button>
+        <button type="button" id="next" aria-label="后一时辰">后一时辰 ›</button>
+        <button type="button" id="now">此刻</button>
+        <button type="submit" class="pri">排盘</button>
+        <p class="solar" id="solar"></p>
+      </form>
+      <div class="pgrid">
+        <div>
+          <div class="board" id="board" role="grid" aria-label="九宫盘"></div>
+          <div class="legend"><span>上：八神</span><span>中：九星 · <span class="gold">天盘干</span></span><span>下：八门 · 地盘干</span><span>空 旬空 · 马 驿马 · 命 年命</span></div>
+        </div>
+        <aside class="side">
+          <div class="card"><div class="pillars" id="pillars"></div></div>
+          <div class="card"><p class="ju" id="ju"></p><dl class="kv" id="info"></dl></div>
+          <div class="card detail" id="detail" aria-live="polite"></div>
+          <div class="acts"><button type="button" id="copyPan">复制盘面</button><button type="button" id="sharePan">生成分享图</button></div>
+        </aside>
+      </div>
+    </section>
+    <section class="blk" style="padding-top:0">
+      <h2 style="margin-bottom:14px">本局格局</h2>
+      <div class="pats" id="pats"></div>
+    </section>
+    <section class="blk" style="padding-top:0">
+      <h2 style="margin-bottom:14px">排盘步骤</h2>
+      <div class="card"><ol class="steps" id="steps"></ol></div>
+    </section>
+  </div>
+</section>
+
+<!-- 请老师 -->
+<section class="view" id="v-shi">
+  <div class="wrap narrow">
+    <section class="blk">
+      <div class="card tcard">
+        <div class="tav" id="tAvatar"></div>
+        <div><p class="eyebrow">一对一详解</p><h2 id="tName"></h2><p class="mute small" id="tTitle"></p></div>
+        <p class="tintro" id="tIntro"></p>
+        <ul class="tben"><li>你的问题、解读和盘面会自动附上，不用重复描述</li><li>老师结合你的实际处境，讲清细节、给出对策和择时</li><li>文字或语音，一对一，内容只发给老师</li></ul>
+      </div>
+
+      <div id="shiForm">
+        <h3 class="sh">1　选择服务</h3>
+        <div class="opts" id="svcs"></div>
+        <p class="note" id="svcNote" style="margin-top:8px"></p>
+
+        <h3 class="sh">2　你想请老师看的事</h3>
+        <div id="shiQ"></div>
+
+        <h3 class="sh">3　怎么联系你</h3>
+        <div class="fgrid">
+          <label class="field">怎么称呼你<input id="cName" maxlength="20" placeholder="例：王小姐" autocomplete="name"></label>
+          <label class="field">联系方式<select id="cWay"><option value="WhatsApp">WhatsApp</option><option value="微信">微信</option><option value="电话">电话</option></select></label>
+          <label class="field" style="grid-column:1/-1">号码或账号<input id="cId" maxlength="40" placeholder="例：+60 12-345 6789" inputmode="text"></label>
+          <label class="field" style="grid-column:1/-1">方便的时间<select id="cTime"><option>尽快</option><option>工作日白天</option><option>工作日晚上</option><option>周末</option></select></label>
+          <label class="field" style="grid-column:1/-1">补充说明（可选）<textarea id="cMore" maxlength="300" placeholder="例：面试的是外企销售岗，下周三下午；我最担心的是薪资谈不拢。"></textarea></label>
+        </div>
+        <label class="agree"><input type="checkbox" id="cOk"> 我同意把以上内容和本次盘面发给老师，用于本次咨询</label>
+        <p class="note" id="payNote"></p>
+        <div style="margin-top:16px"><button type="button" class="pri wide" id="cGo" disabled>生成咨询单</button></div>
+      </div>
+
+      <div id="shiDone" hidden></div>
+    </section>
+  </div>
+</section>
+
+<!-- 我的 -->
+<section class="view" id="v-wo">
+  <div class="wrap">
+    <section class="blk">
+      <h2 style="margin-bottom:6px">我的记录</h2>
+      <p class="mute small" style="margin-bottom:16px">测事后点“保存”即存入本机。事后写下实际结果，日后回看更有体会。</p>
+      <div class="hist" id="hist"></div>
+    </section>
+    <section class="blk" style="padding-top:0">
+      <h2 style="margin-bottom:6px">我的咨询</h2>
+      <p class="mute small" style="margin-bottom:16px">发给老师的咨询单会记在这里。</p>
+      <div class="hist" id="consults"></div>
+    </section>
+    <section class="blk" style="padding-top:0">
+      <h2 style="margin-bottom:16px">个人与设置</h2>
+      <div class="card set">
+        <label class="field">熟悉程度<select id="sLevel"><option value="new">新手：只看白话结论</option><option value="some">略懂：结论加依据</option><option value="pro">熟悉：默认展开专业盘面</option></select></label>
+        <label class="field">出生日期（用于年命）<input id="sBirth" type="date" min="1900-01-01" max="2100-12-31"></label>
+        <label class="field">出生时间（用于本命盘）<input id="sBirthTime" type="time"></label>
+        <label class="field">性别（感情类取象用）<select id="sGender"><option value="">不指定</option><option value="m">男</option><option value="f">女</option></select></label>
+        <label class="field">子时换日<select id="sZi"><option value="late">23:00 换日（默认）</option><option value="midnight">0:00 换日</option></select></label>
+        <label class="field">真太阳时<select id="sCity"></select></label>
+        <label class="field">自定义经度（东经）<input id="sLon" type="number" step="0.1" min="70" max="140" inputmode="decimal"></label>
+      </div>
+      <p class="note" id="mingNote" style="margin-top:10px"></p>
+    </section>
+    <section class="blk" style="padding-top:0">
+      <h2 style="margin-bottom:10px">读懂奇门</h2>
+      <details class="learn" open><summary>奇门遁甲是什么</summary><p>奇门遁甲是中国古代“三式”之一，以起念那一刻的时间排出一张九宫盘，用天时（九星）、人事（八门）、神助（八神）和事体（天地盘十干）四层来看一件事的形势。它擅长回答“这件事能不能成、什么时候、该怎么做、往哪个方向”。</p></details>
+      <details class="learn"><summary>为什么要以起念的时间起局</summary><p>传统认为，心中生出疑问的那一刻，与这件事的“气”相应，所以以此刻起局。这也是本应用让你先静心默念、再点“起局”的原因。</p></details>
+      <details class="learn"><summary>什么是用神</summary><p>用神就是代表你所问之事的符号。求财看生门与戊，事业看开门与值符，考试看景门与天辅，感情看乙、庚与六合，合作看六合与丁，出行看开门与驿马，健康看天芮与天心，官司看惊门与开门，寻物看时干。你本人用日干或年命代表。</p></details>
+      <details class="learn"><summary>结果怎么看才合适</summary><p>把结果当作一面镜子：吉，是提醒你抓住时机；凶，是提醒你多一分准备。真正的决定，仍要结合实际情况。涉及健康、法律、钱财的重大决定，请咨询专业人士。</p></details>
+      <div class="cols" style="margin-top:20px">
+        <div class="scroll"><h3 style="margin-bottom:8px">九星</h3><table id="tStar"></table></div>
+        <div class="scroll"><h3 style="margin-bottom:8px">八门</h3><table id="tDoor"></table></div>
+        <div class="scroll"><h3 style="margin-bottom:8px">八神</h3><table id="tGod"></table></div>
+      </div>
+      <details class="learn" style="margin-top:20px"><summary>十二长生是什么</summary><p>十二长生把天干的气势比作人的一生：长生、沐浴、冠带、临官、帝旺、衰、病、死、墓、绝、胎、养。看用神的天干落在哪一宫，按宫里的地支查它处在哪一步：长生、冠带、临官、帝旺为旺，病、死、墓、绝为弱，其余为平。阳干顺行，阴干逆行；四隅宫有两个地支，两个都看。</p><div class="scroll" style="margin-top:10px"><table id="tCS"></table></div></details>
+    </section>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>时家奇门 · 转盘 · 拆补法定局。节气时刻由天文算法推算，误差约十分钟以内。</p>
+    <p>本应用为传统文化学习与娱乐参考，不构成医疗、法律、投资或其他专业建议。 · <a href="privacy.html">隐私政策</a></p>
+  </div>
+</footer>
+
+<nav class="tabbar" id="tabbar" aria-label="主导航">
+  <a href="#ce" data-v="ce"><svg><use href="#i-ce"/></svg>测事</a>
+  <a href="#jin" data-v="jin"><svg><use href="#i-jin"/></svg>今日</a>
+  <a href="#ming" data-v="ming"><svg><use href="#i-ming"/></svg>命盘</a>
+  <a href="#ze" data-v="ze"><svg><use href="#i-ze"/></svg>择日</a>
+  <a href="#pan" data-v="pan"><svg><use href="#i-pan"/></svg>排盘</a>
+  <a href="#wo" data-v="wo"><svg><use href="#i-wo"/></svg>我的</a>
+</nav>
+<div class="toast" id="toast" role="status"></div>
+<dialog id="shareDlg" aria-label="分享图">
+  <div class="dlg">
+    <img id="shareImg" alt="解读分享图">
+    <p class="note">手机上长按图片即可保存或转发。</p>
+    <div class="acts"><button type="button" class="pri" id="shareGo">分享 / 保存</button><button type="button" id="shareClose">关闭</button></div>
+  </div>
+</dialog>
+
+<script src="config.js"></script>
+<script src="qimen.js"></script>
+<script src="interpret.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="35%" r="75%"><stop offset="0" stop-color="#1f4338"/><stop offset="1" stop-color="#0b1b17"/></radialGradient>
+    <linearGradient id="au" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0dcae"/><stop offset="1" stop-color="#c49d5c"/></linearGradient>
+  </defs>
+  <rect width="1024" height="1024" fill="url(#bg)"/>
+  <circle cx="512" cy="512" r="372" fill="none" stroke="url(#au)" stroke-width="10" opacity=".55"/>
+  <circle cx="512" cy="512" r="340" fill="none" stroke="url(#au)" stroke-width="4" opacity=".35"/>
+  <g fill="none" stroke="url(#au)" stroke-width="18" stroke-linejoin="round">
+    <rect x="302" y="302" width="420" height="420" rx="18"/>
+    <path d="M442 302v420M582 302v420M302 442h420M302 582h420"/>
+  </g>
+  <circle cx="512" cy="512" r="40" fill="url(#au)"/>
+  <g fill="url(#au)" opacity=".8">
+    <circle cx="372" cy="372" r="16"/><circle cx="512" cy="372" r="16"/><circle cx="652" cy="372" r="16"/>
+    <circle cx="372" cy="512" r="16"/><circle cx="652" cy="512" r="16"/>
+    <circle cx="372" cy="652" r="16"/><circle cx="512" cy="652" r="16"/><circle cx="652" cy="652" r="16"/>
+  </g>
+</svg>
