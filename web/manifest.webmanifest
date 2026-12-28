@@ -1,13 +1,13 @@
 {
-  "name": "奇门遁甲排盘",
-  "short_name": "奇门遁甲",
+  "name": "知命奇门",
+  "short_name": "知命奇门",
   "description": "时家奇门遁甲排盘与解盘：九宫盘面、问事解说、择时择方、记录。",
   "lang": "zh-CN",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#0c1d19",
-  "theme_color": "#0c1d19",
+  "background_color": "#1e1916",
+  "theme_color": "#1e1916",
   "icons": [
     { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
     { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },

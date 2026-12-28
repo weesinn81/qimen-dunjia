@@ -337,7 +337,7 @@ function runZe() {
   const t = $('zeTopic').value;
   $('mLabel').textContent = `${zeY}年${zeM}月`;
   const cal = J.monthCalendar(zeY, zeM, t, jopt()), first = new Date(zeY, zeM - 1, 1).getDay(), tn = beijingNow();
-  const col = s => { const k = Math.min(55, Math.abs(s) * 13); return s >= 0 ? `background:color-mix(in srgb,#8fd1b0 ${k}%,#132a24);border-color:color-mix(in srgb,#8fd1b0 ${k + 10}%,transparent)` : `background:color-mix(in srgb,#e8907a ${k}%,#132a24);border-color:color-mix(in srgb,#e8907a ${k + 10}%,transparent)` };
+  const col = s => { const k = Math.min(55, Math.abs(s) * 13); return s >= 0 ? `background:color-mix(in srgb,#8fd1b0 ${k}%,#2a2420);border-color:color-mix(in srgb,#8fd1b0 ${k + 10}%,transparent)` : `background:color-mix(in srgb,#e8907a ${k}%,#2a2420);border-color:color-mix(in srgb,#e8907a ${k + 10}%,transparent)` };
   $('cal').innerHTML = [...WK].map(w => `<div class="wh">${w}</div>`).join('') + '<div></div>'.repeat(first) + cal.map(x => {
     const today = tn.getFullYear() === zeY && tn.getMonth() + 1 === zeM && tn.getDate() === x.d;
     return `<div class="cd${x.d === zeDay ? ' on' : ''}${today ? ' today' : ''}" role="button" tabindex="0" data-d="${x.d}" style="${col(x.best.score)}"><b>${x.d}</b><span>${x.best.zhi}时</span><small>${x.level}</small></div>`
@@ -367,10 +367,13 @@ async function shareImage(mode) {
   const r = R, res = mode === 'res' ? lastRes : null, Wd = 1080, H = res ? 2100 : 1460;
   const c = document.createElement('canvas'); c.width = Wd; c.height = H;
   const g = c.getContext('2d'), SERIF = '"Noto Serif SC","Songti SC",serif', SANS = '"Noto Sans SC","PingFang SC",sans-serif';
-  const BG = '#0c1d19', CARD = '#142c26', GOLD = '#d4b47a', GOLD2 = '#ecd6a6', INK = '#f2ebdc', MUTE = '#a5afa3', GOOD = '#8fd1b0', BAD = '#e8907a', MID = '#cfc4ab';
-  const grd = g.createRadialGradient(Wd / 2, 0, 50, Wd / 2, 0, 900); grd.addColorStop(0, '#1b3a31'); grd.addColorStop(1, BG);
+  const BG = '#1e1916', CARD = '#2a2420', GOLD = '#d4b47a', GOLD2 = '#ecd6a6', INK = '#f5efe3', MUTE = '#a5afa3', GOOD = '#8fd1b0', BAD = '#e8907a', MID = '#cfc4ab';
+  const grd = g.createRadialGradient(Wd / 2, 0, 50, Wd / 2, 0, 900); grd.addColorStop(0, '#3a2f28'); grd.addColorStop(1, BG);
   g.fillStyle = grd; g.fillRect(0, 0, Wd, H);
-  g.textAlign = 'center'; g.fillStyle = GOLD; g.font = `500 30px ${SERIF}`; g.fillText('奇 门 · 心中有事，起一局', Wd / 2, 120);
+  let sealImg = null;
+  if (window.ZM_SEAL) { sealImg = new Image(); sealImg.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(window.ZM_SEAL); try { await sealImg.decode() } catch (e) { sealImg = null } }
+  if (sealImg) { g.drawImage(sealImg, Wd / 2 - 150, 52, 96, 96); g.textAlign = 'left'; g.fillStyle = INK; g.font = `900 52px ${SERIF}`; g.fillText('知命', Wd / 2 - 48, 118); g.fillStyle = GOLD; g.font = `700 28px ${SERIF}`; g.fillText('奇门', Wd / 2 + 62, 116) }
+  else { g.textAlign = 'center'; g.fillStyle = GOLD; g.font = `500 30px ${SERIF}`; g.fillText('知 命 · 奇 门', Wd / 2, 120) }
   let y = 0;
   const wrap = (t, x, maxW, lh, align) => { g.textAlign = align || 'left'; let line = ''; for (const ch of t) { if (g.measureText(line + ch).width > maxW) { g.fillText(line, x, y); y += lh; line = ch } else line += ch } if (line) { g.fillText(line, x, y); y += lh } };
   let bx = 150, by, cs = 260;
@@ -396,7 +399,7 @@ async function shareImage(mode) {
   g.fillStyle = 'rgba(212,180,122,.34)'; g.fillRect(bx - 1, by - 1, cs * 3 + 2, cs * 3 + 2);
   LAYOUT.forEach((n, i) => {
     const cx = bx + (i % 3) * cs, cy = by + Math.floor(i / 3) * cs, cc = r.palaces[n];
-    g.fillStyle = n === 5 ? '#1c3a31' : CARD; g.fillRect(cx + 1, cy + 1, cs - 2, cs - 2);
+    g.fillStyle = n === 5 ? '#3a2f28' : CARD; g.fillRect(cx + 1, cy + 1, cs - 2, cs - 2);
     if (n === 5) { g.textAlign = 'center'; g.fillStyle = GOLD; g.font = `700 ${38 * k}px ${SERIF}`; g.fillText(`${r.yang ? '阳' : '阴'}遁${NUM[r.ju]}局`, cx + cs / 2, cy + cs * .45); g.fillStyle = INK; g.font = `900 ${56 * k}px ${SERIF}`; g.fillText(cc.di, cx + cs / 2, cy + cs * .72); return }
     if (yong.has(n)) { g.strokeStyle = GOLD2; g.lineWidth = 5; g.strokeRect(cx + 5, cy + 5, cs - 10, cs - 10) }
     g.textAlign = 'left'; g.fillStyle = cc.god === '值符' ? GOLD : MUTE; g.font = `700 ${30 * k}px ${SERIF}`; g.fillText(cc.god, cx + 20 * k, cy + 50 * k);
@@ -418,7 +421,7 @@ async function shareGo() {
   const c = shareImage.canvas; if (!c) return;
   try {
     const blob = await new Promise(res => c.toBlob(res, 'image/png')), file = new File([blob], 'qimen.png', { type: 'image/png' });
-    if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], title: '奇门' }); return }
+    if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], title: '知命奇门' }); return }
     const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'qimen.png'; document.body.appendChild(a); a.click(); a.remove(); toast('若没有开始下载，请长按图片保存');
   } catch (e) { toast('请长按图片保存') }
 }

@@ -1,8 +1,8 @@
 {
   "appId": "com.qimen.paipan",
-  "appName": "奇门遁甲排盘",
+  "appName": "知命奇门",
   "webDir": "web",
-  "backgroundColor": "#0c1d19",
+  "backgroundColor": "#1e1916",
   "ios": { "contentInset": "never" },
   "android": { "allowMixedContent": false }
 }
