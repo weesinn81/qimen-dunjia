@@ -299,6 +299,13 @@ dialog::backdrop{background:rgba(0,0,0,.7)}
 .psum{margin-top:12px;padding-top:12px;border-top:1px solid var(--line);font-size:15px}
 @media(max-width:900px){.pcs{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:720px){.tabbar a{font-size:10.5px}}
+.gan{white-space:nowrap}
+.board.withcs .pn{top:clamp(4px,1vw,10px);bottom:auto}
+.cs{font:700 10px/1 var(--sans);margin-left:2px;vertical-align:baseline;color:var(--mute);letter-spacing:0}
+.cs.csw{color:var(--good)}.cs.csr{color:var(--bad)}
+.cst td{vertical-align:middle;line-height:1.9}
+.cst tr[data-p]{cursor:pointer}
+.cst tr[data-p]:hover td{background:rgba(212,180,122,.05)}
 @media(min-width:721px){.cats{grid-template-columns:repeat(3,minmax(0,1fr))}.ins{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:900px){.pgrid,.now{grid-template-columns:minmax(0,1fr)}.cols{grid-template-columns:minmax(0,1fr)}.strip{grid-template-columns:repeat(6,minmax(0,1fr))}}
 @media(max-width:720px){

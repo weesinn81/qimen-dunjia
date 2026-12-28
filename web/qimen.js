@@ -246,7 +246,7 @@
     const gs = items.map(x => CS_GROUP[x.cs]);
     const group = gs.includes('旺') && !gs.includes('弱') ? '旺' : gs.includes('弱') && !gs.includes('旺') ? '弱' : '平';
     const main = items.find(x => CS_GROUP[x.cs] === group) || items[0];
-    return { gan, items, group, mu: items.some(x => x.cs === '墓'), text: items.map(x => x.zhi + x.cs).join('、'), plain: CS_PLAIN[main.cs] };
+    return { gan, items, group, main: main.cs, mu: items.some(x => x.cs === '墓'), text: items.map(x => x.zhi + x.cs).join('、'), plain: CS_PLAIN[main.cs] };
   }
   // 干支序号的“用干”：甲遁于所在旬的旬首仪
   function useGan(i) { return GAN[i % 10] === '甲' ? LIUYI[(i - i % 10) / 10] : GAN[i % 10]; }

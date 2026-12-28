@@ -219,8 +219,8 @@
       </form>
       <div class="pgrid">
         <div>
-          <div class="board" id="board" role="grid" aria-label="九宫盘"></div>
-          <div class="legend"><span>上：八神</span><span>中：九星 · <span class="gold">天盘干</span></span><span>下：八门 · 地盘干</span><span>空 旬空 · 马 驿马 · 命 年命</span></div>
+          <div class="board withcs" id="board" role="grid" aria-label="九宫盘"></div>
+          <div class="legend"><span>上：八神</span><span>中：九星 · <span class="gold">天盘干</span></span><span>下：八门 · 地盘干</span><span>空 旬空 · 马 驿马 · 命 年命</span><span>干旁小字为十二长生：<span class="good">青</span>旺 · <span class="bad">赤</span>弱</span></div>
         </div>
         <aside class="side">
           <div class="card"><div class="pillars" id="pillars"></div></div>
@@ -229,6 +229,16 @@
           <div class="acts"><button type="button" id="copyPan">复制盘面</button><button type="button" id="sharePan">生成分享图</button></div>
         </aside>
       </div>
+    </section>
+    <section class="blk" style="padding-top:0">
+      <h2 style="margin-bottom:6px">九宫解析</h2>
+      <p class="mute small" style="margin-bottom:14px">每一宫从天盘（天时）、地盘（地利）、人盘（人和）、神盘（神助）四层，加上天盘干的十二长生来看。点卡片可在盘上定位。</p>
+      <div class="pcs" id="pJie" style="margin-top:0"></div>
+    </section>
+    <section class="blk" style="padding-top:0">
+      <h2 style="margin-bottom:6px">十二长生一览</h2>
+      <p class="mute small" style="margin-bottom:14px">天盘干、地盘干落在本宫地支上的长生阶段。长生、冠带、临官、帝旺为旺，病、死、墓、绝为弱。</p>
+      <div class="card scroll"><table id="pCS" class="cst"></table></div>
     </section>
     <section class="blk" style="padding-top:0">
       <h2 style="margin-bottom:14px">本局格局</h2>

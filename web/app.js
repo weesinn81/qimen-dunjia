@@ -218,7 +218,8 @@ function showResult(t) {
 
 // ---------- 九宫盘 ----------
 const prevBoard = {};
-function boardHTML(r, yong, key) {
+const csTag = (g, p) => { const c = Q.palaceCS(g, p); return c ? `<sub class="cs ${c.group === '旺' ? 'csw' : c.group === '弱' ? 'csr' : ''}" title="${g}：${c.text}">${c.main}</sub>` : '' };
+function boardHTML(r, yong, key, showCS) {
   const P = r.palaces, mg = ming(), mp = mg ? r.tianOf(mg.gan) : 0;
   const prev = prevBoard[key] || {}, next = {};
   const html = LAYOUT.map((n, i) => {
@@ -230,8 +231,8 @@ function boardHTML(r, yong, key) {
     const tags = [...c.tags, ...(mp === n ? ['命'] : [])];
     return `<div class="cell${sel === n && !yong ? ' on' : ''}${yong && yong.has(n) ? ' yong' : ''}${flip ? ' flip' : ''}" style="${flip ? `animation-delay:${i * 35}ms` : ''}" role="gridcell" tabindex="0" data-p="${n}" aria-label="${c.gua}${NUM[n]}宫">
       <div class="r"><span class="god${c.god === '值符' ? ' zf' : ''}">${c.god}</span><span class="tags">${tags.map(t => `<span class="${t === '马' ? 'ma' : t === '命' ? 'ming' : ''}">${t}</span>`).join('')}</span></div>
-      <div class="r mid"><span class="star">${c.stars.map(s => s.slice(1)).join('·')}</span><span class="gan t">${c.tian.join('')}</span></div>
-      <div class="r"><span class="door ${cls(di[1])}">${c.door}</span><span class="gan">${c.di}</span></div>
+      <div class="r mid"><span class="star">${c.stars.map(s => s.slice(1)).join('·')}</span><span class="gan t">${c.tian.join('')}${showCS ? csTag(c.tian[0], n) : ''}</span></div>
+      <div class="r"><span class="door ${cls(di[1])}">${c.door}</span><span class="gan">${c.di}${showCS ? csTag(c.di, n) : ''}</span></div>
       <span class="pn">${c.gua}${NUM[n]} · ${c.dir}</span></div>`;
   }).join('');
   if (key) prevBoard[key] = next;
@@ -249,7 +250,14 @@ function runPan() {
 function shift(h) { const a = parse($('dt').value); if (!a) return; $('dt').value = localValue(new Date(a[0], a[1] - 1, a[2], a[3] + h, a[4])); runPan() }
 function renderPan() {
   const r = R, P = r.palaces, mg = ming();
-  $('board').innerHTML = boardHTML(r, null, 'pan');
+  $('board').innerHTML = boardHTML(r, null, 'pan', true);
+  const order = [4, 9, 2, 3, 7, 8, 1, 6];
+  $('pJie').innerHTML = order.map(n => { const rep = J.palaceReport(r, n); return rep ? palaceCard({ id: 'p' + n, name: `${P[n].god} · ${P[n].door}`, desc: P[n].stars.join('、'), by: `天盘${P[n].tian.join('')}`, rep }, n === sel) : '' }).join('');
+  $('pCS').innerHTML = '<tr><th>宫位</th><th>地支</th><th>天盘干</th><th>地盘干</th></tr>' + order.map(n => {
+    const ts = P[n].tian.map(g => { const c = Q.palaceCS(g, n); return c ? `${g} ${c.text} <span class="lv ${c.group === '旺' ? '吉' : c.group === '弱' ? '凶' : '平'}">${c.group}</span>` : g }).join('<br>');
+    const d = Q.palaceCS(P[n].di, n);
+    return `<tr data-p="${n}"><td>${P[n].gua}${NUM[n]}</td><td>${d ? d.items.map(x => x.zhi).join('') : ''}</td><td>${ts}</td><td>${d ? `${P[n].di} ${d.text} <span class="lv ${d.group === '旺' ? '吉' : d.group === '弱' ? '凶' : '平'}">${d.group}</span>` : P[n].di}</td></tr>`;
+  }).join('');
   $('pillars').innerHTML = [['年', r.pillars.year], ['月', r.pillars.month], ['日', r.pillars.day], ['时', r.pillars.hour]].map(([k, v]) => `<div><small>${k}柱</small><b>${v}</b></div>`).join('');
   $('ju').textContent = `${r.term}${r.yuan} · ${r.yang ? '阳' : '阴'}遁${NUM[r.ju]}局`;
   const f = t => `${t.m}月${t.d}日 ${pad(t.h)}:${pad(t.mi)}`;
@@ -592,7 +600,8 @@ $('now').addEventListener('click', () => { $('dt').value = localValue(beijingNow
 $('prev').addEventListener('click', () => shift(-2));
 $('next').addEventListener('click', () => shift(2));
 const pick = e => { const el = e.target.closest('[data-p]'); if (!el) return; sel = +el.dataset.p; renderPan(); $('board').scrollIntoView({ behavior: 'smooth', block: 'center' }) };
-act('board', pick); act('pats', pick);
+act('board', pick); act('pats', pick); act('pCS', pick);
+$('pJie').addEventListener('click', e => { const el = e.target.closest('[data-id]'); if (!el) return; sel = +el.dataset.id.slice(1); renderPan(); $('board').scrollIntoView({ behavior: 'smooth', block: 'center' }) });
 $('copyPan').addEventListener('click', () => copy(panText()));
 $('sharePan').addEventListener('click', () => shareImage('pan'));
 $('shareGo').addEventListener('click', shareGo);
