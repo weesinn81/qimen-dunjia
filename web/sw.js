@@ -1,5 +1,5 @@
 // 离线缓存：网页版（PWA）用；原生 App 内文件已在本地，不依赖此脚本
-const CACHE = 'qimen-v11';
+const CACHE = 'qimen-v12';
 const FILES = ['./', 'index.html', 'app.css', 'app.js', 'config.js', 'seal.js', 'icons/zhiming-seal.svg', 'qimen.js', 'interpret.js', 'privacy.html', 'manifest.webmanifest', 'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/teacher.jpg'];
 self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())));

@@ -41,8 +41,8 @@
       good:'病势可控，求医用药容易见效。', bad:'病情需要重视，尽早就医检查，遵医嘱治疗。' },
     { id:'lawsuit', name:'官司诉讼', yong:[{type:'door',key:'惊门',as:'官司'},{type:'door',key:'开门',as:'法官'}], area:'纠纷',
       good:'纠纷有望得到公正处理，可据理力争。', bad:'诉讼于己不利，宜寻求调解和专业律师意见，避免硬碰。' },
-    { id:'lost', name:'寻人寻物', yong:[{type:'thing',key:'时干',as:'所寻'},{type:'door',key:'杜门',as:'藏处'}], area:'寻找',
-      good:'有望寻回，可按所指方位仔细查找。', bad:'一时难寻，物品可能已被移动或藏于隐蔽处。' },
+    { id:'home', name:'置业家宅', yong:[{type:'door',key:'生门',as:'房产'},{type:'god',key:'九地',as:'根基'}], area:'家宅',
+      good:'房产家宅之事条件有利，可以推进。', bad:'家宅置业之事阻力较多，宜多看多比，暂缓决定。' },
     { id:'thing', name:'所问之事', yong:[{type:'thing',key:'时干',as:'事情'}], area:'事情',
       good:'事情发展有利，可积极推动。', bad:'事情阻滞较多，需等待时机或调整方案。' }
   ];

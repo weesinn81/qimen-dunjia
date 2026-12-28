@@ -50,9 +50,11 @@ const CATS = [
   { id: 'lawsuit', name: '官司纠纷', desc: '诉讼、争议、和解', scens: [
     ['win', '官司能否赢', 'lawsuit', ['形势对你有利', '胜负难料，证据是关键', '形势不利，可以考虑和解']],
     ['settle', '纠纷能否和解', 'lawsuit', ['有望和解', '可以谈，但需要让步', '和解难度大，做好两手准备']]] },
-  { id: 'lost', name: '寻人寻物', desc: '失物、走失的人或宠物', scens: [
-    ['item', '丢的东西能否找回', 'lost', ['有望找回', '可能找回，要仔细找', '较难找回']],
-    ['pet', '走失的人或宠物能否找到', 'lost', ['有望找到，尽快去找', '能找到，但要花些时间', '比较难找，多方求助']]] },
+  { id: 'home', name: '置业家宅', desc: '买房、装修动土、家宅、选址', scens: [
+    ['buy', '这套房子能不能买', 'home', ['可以买，条件整体有利', '可以考虑，但要再谈价、看细节', '暂缓出手，隐患较多']],
+    ['build', '装修动土是否顺利', 'home', ['可以动工，进展会比较顺', '能做，但要防延误和超支', '先缓一缓，另择吉日动工']],
+    ['house', '家宅是否平安', 'home', ['家宅安稳，家人和顺', '大体平稳，小事要留意', '近期家中易有波折，多加照应']],
+    ['site', '店面或办公室选址好不好', 'home', ['选址不错，利于经营', '可以用，但要扬长避短', '不太理想，建议再看看别处']]] },
   { id: 'other', name: '其他事情', desc: '写下你想问的任何事', scens: [
     ['any', '我想问别的事（在下面写下来）', 'thing', ['事情会往好的方向发展', '好坏参半，关键看你怎么做', '事情阻力较大，要多做准备']]] }
 ];
@@ -185,10 +187,10 @@ function showResult(t) {
   lastRes = { t, it, sc, ans, q, when: whenText(R, it) };
   const P = R.palaces, mg = ming();
   const tips = [STAGE_TIP[W.stage][vi], ...it.tips].filter((x, i, a) => x && a.indexOf(x) === i).slice(0, 3);
-  const dirs = it.topic.id === 'lost' ? `往<b>${P[it.ys[0].p].dir}</b>方向找，重点看${P[it.ys[0].p].door === '杜门' ? '隐蔽、被遮挡的地方' : '平时常去的地方'}。` : it.best.length ? `有利的方向是<b>${it.best.map(d => d.dir).join('、')}</b>，办事、见人、出行可优先往这些方位。` : '各方位差别不大。';
-  const avoid = it.avoid.length && it.topic.id !== 'lost' ? `<p class="mute small">尽量避开${it.avoid.map(d => d.dir).join('、')}方。</p>` : '';
+  const dirs = it.topic.id === 'home' ? `房产用神在<b>${P[it.ys[0].p].dir}</b>方；看房、选址可优先考虑${it.best.map(d => d.dir).join('、') || '各方'}方向。` : it.best.length ? `有利的方向是<b>${it.best.map(d => d.dir).join('、')}</b>，办事、见人、出行可优先往这些方位。` : '各方位差别不大。';
+  const avoid = it.avoid.length ? `<p class="mute small">尽量避开${it.avoid.map(d => d.dir).join('、')}方。</p>` : '';
   const cards = {
-    result: `<p class="k"><svg><use href="#i-res"/></svg>整体形势</p><p>${it.summary.replace(/^[^：]+：[^。]+。/, '')}</p>${it.self ? `<p class="mute small">${it.self.plain}。</p>` : ''}`,
+    result: `<p class="k"><svg><use href="#i-res"/></svg>整体形势</p><p>${it.summary.replace(/^[^：]+：[^。]+。/, '')}</p>${it.self ? `<p class="mute small">单看你与这件事的关系：${it.self.plain}。</p>` : ''}`,
     when: `<p class="k"><svg><use href="#i-time"/></svg>什么时候</p>${lastRes.when.map(x => `<p>${x}</p>`).join('')}`,
     how: `<p class="k"><svg><use href="#i-act"/></svg>怎么做</p>${tips.map(x => `<p>· ${x}。</p>`).join('')}`,
     where: `<p class="k"><svg><use href="#i-dir"/></svg>方向</p><p>${dirs}</p>${avoid}`
@@ -360,7 +362,7 @@ function renderDay() {
 }
 // 从择日、今日直接看解读：按事项取一个通用场景
 function openTopicAt(topic, t) {
-  const map = { career: ['career', 'project'], wealth: ['wealth', 'fortune'], love: ['love', 'future'], deal: ['deal', 'negotiate'], travel: ['travel', 'trip'], exam: ['exam', 'pass'], health: ['health', 'illness'], lawsuit: ['lawsuit', 'win'], lost: ['lost', 'item'], general: ['other', 'any'], thing: ['other', 'any'] };
+  const map = { career: ['career', 'project'], wealth: ['wealth', 'fortune'], love: ['love', 'future'], deal: ['deal', 'negotiate'], travel: ['travel', 'trip'], exam: ['exam', 'pass'], health: ['health', 'illness'], lawsuit: ['lawsuit', 'win'], home: ['home', 'house'], general: ['other', 'any'], thing: ['other', 'any'] };
   const [c, s] = map[topic] || map.thing;
   W.cat = c; W.scen = s; W.focus = 'result'; W.stage = 'think';
   $('qtext').value = topic === 'general' || topic === 'thing' ? `${t.getMonth() + 1}月${t.getDate()}日${ZHI[Math.floor((t.getHours() + 1) / 2) % 12]}时的运势` : '';
@@ -390,11 +392,11 @@ async function shareImage(mode) {
     g.fillStyle = col; g.font = `900 ${it.level.length > 1 ? 64 : 84}px ${SERIF}`; g.textAlign = 'center'; g.fillText(it.level, Wd / 2, sy + (it.level.length > 1 ? 22 : 30));
     g.fillStyle = GOLD2; g.font = `700 50px ${SERIF}`; y = sy + 180; wrap(res.ans, Wd / 2, 880, 66, 'center');
     y += 30; const boxY = y;
-    const rows = [['时机', res.when[0]], ['建议', (it.tips[0] || '按部就班推进') + '。'], ['方向', it.topic.id === 'lost' ? `往${r.palaces[it.ys[0].p].dir}方向找` : `宜往${it.best.map(d => d.dir).join('、') || '各方皆可'}`]];
+    const rows = [['时机', res.when[0]], ['建议', (it.tips[0] || '按部就班推进') + '。'], ['方向', `宜往${it.best.map(d => d.dir).join('、') || '各方皆可'}`]];
     g.font = `32px ${SANS}`; const lines = rows.reduce((n, [, v]) => n + Math.max(1, Math.ceil(g.measureText(v).width / 680)), 0);
     const boxH = 60 + lines * 44 + rows.length * 26; g.fillStyle = CARD; g.fillRect(110, boxY, Wd - 220, boxH); g.strokeStyle = 'rgba(212,180,122,.25)'; g.strokeRect(110, boxY, Wd - 220, boxH);
     y = boxY + 64;
-    [['时机', res.when[0]], ['建议', (it.tips[0] || '按部就班推进') + '。'], ['方向', it.topic.id === 'lost' ? `往${r.palaces[it.ys[0].p].dir}方向找` : `宜往${it.best.map(d => d.dir).join('、') || '各方皆可'}`]].forEach(([k, v]) => { g.fillStyle = GOLD; g.textAlign = 'left'; g.fillText(k, 150, y); g.fillStyle = INK; const yy = y; wrap(v, 250, 680, 44); y = Math.max(y, yy + 44) + 26 });
+    rows.forEach(([k, v]) => { g.fillStyle = GOLD; g.textAlign = 'left'; g.fillText(k, 150, y); g.fillStyle = INK; const yy = y; wrap(v, 250, 680, 44); y = Math.max(y, yy + 44) + 26 });
     by = boxY + boxH + 50; cs = 220; bx = (Wd - cs * 3) / 2;
   } else {
     g.fillStyle = INK; g.font = `700 50px ${SERIF}`; g.fillText(`${r.term}${r.yuan} · ${r.yang ? '阳' : '阴'}遁${NUM[r.ju]}局`, Wd / 2, 230);
