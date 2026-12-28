@@ -501,7 +501,7 @@ function renderShi() {
   $('shiForm').hidden = false; $('shiDone').hidden = true;
   checkShi();
 }
-function checkShi() { $('cGo').disabled = !(SH.svc && $('cName').value.trim() && $('cId').value.trim() && $('cOk').checked && (SH.attach || ($('cQ') && $('cQ').value.trim()))) }
+function checkShi() { $('cGo').disabled = !(SH.svc && $('cName').value.trim() && $('cId').value.trim() && (SH.attach || ($('cQ') && $('cQ').value.trim()))) }
 function ticketText() {
   const v = CFG.services.find(x => x.id === SH.svc) || {}, a = SH.attach;
   return [`【奇门咨询单】`, `服务：${v.name}（${v.price}）`, `称呼：${$('cName').value.trim()}`, `联系方式：${$('cWay').value} ${$('cId').value.trim()}`, `方便时间：${$('cTime').value}`, '',
@@ -651,7 +651,6 @@ $('shiQ').addEventListener('click', e => {
   const h = hist().find(x => x.id === b.dataset.hid); const a = h && attachFromHist(h); if (a) { SH.attach = a; renderShi() }
 });
 ['cName', 'cId'].forEach(id => $(id).addEventListener('input', checkShi));
-$('cOk').addEventListener('change', checkShi);
 $('cGo').addEventListener('click', submitShi);
 $('shiDone').addEventListener('click', e => {
   if (e.target.id === 'cCopy') copy(SH.lastText || '');
