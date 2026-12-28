@@ -691,5 +691,5 @@ if (SV) {
   else if (SV === 'm') { M.mode = SP.get('mode') === 'now' ? 'now' : 'birth'; M.at = t; location.hash = 'ming' }
   else if (SV === 'p' && t) { $('dt').value = localValue(t); runPan(); location.hash = 'pan' }
 }
-if ('serviceWorker' in navigator && location.protocol === 'https:' && !/claude|anthropic/.test(location.hostname)) navigator.serviceWorker.register('sw.js').catch(() => { });
+if ('serviceWorker' in navigator && location.protocol === 'https:' && !/claude|anthropic/.test(location.hostname)) navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(reg => reg.update()).catch(() => { });
 }
